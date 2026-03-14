@@ -1,0 +1,48 @@
+REFERENCIA DE LA API DE CONTROL DE STOCK
+
+URL BASE: http://localhost:8080/api/stock
+
+------------------------------------
+1. CREAR NUEVO PRODUCTO
+----------------------------------
+MÉTODO: POST
+URL: http://localhost:8080/api/stock
+ENCABEZADOS (HEADERS): Content-Type: application/json
+CUERPO (JSON):
+{
+    "productId": "PROD-001",
+    "productName": "Laptop Pro",
+    "quantity": 10,
+    "warehouseLocation": "Pasillo-1"
+}
+Registra un producto por primera vez en el sistema.
+Lanza un error 409 Conflict si el productId ya existe en la base de datos.
+
+---------------------------------------
+2. OBTENER TODO EL INVENTARIO
+--------------------------------------------
+MÉTODO: GET
+URL: http://localhost:8080/api/stock
+CUERPO: Ninguno
+DETALLES: Devuelve la lista completa de todos los productos almacenados.
+
+--------------------------------
+3. COMPRA (AUMENTAR STOCK)
+---------------------------------
+MÉTODO: POST
+URL: http://localhost:8080/api/stock/{productId}/purchase?quantity={número}
+EJEMPLO: http://localhost:8080/api/stock/PROD-001/purchase?quantity=5
+CUERPO: Ninguno
+DETALLES: Incrementa la cantidad del producto especificado.
+Suma el valor enviado en 'quantity' al nivel de stock actual.
+
+----------------------------------------------------------------------
+4. VENTA (REDUCIR STOCK)
+----------------------------------------------------------------------
+MÉTODO: POST
+URL: http://localhost:8080/api/stock/{productId}/sale?quantity={número}
+EJEMPLO: http://localhost:8080/api/stock/PROD-001/sale?quantity=3
+CUERPO: Ninguno
+DETALLES: Resta la cantidad especificada del inventario.
+Lanza un error 400 Bad Request si no hay suficiente stock disponible.
+----------------------------------------------------------------------
