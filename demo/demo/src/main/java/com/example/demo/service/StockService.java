@@ -11,12 +11,12 @@ public class StockService {
 
     private final StockRepository repository;
 
-    // Inyección por constructor (Excelente práctica)
+
     public StockService(StockRepository repository){
         this.repository = repository;
     }
 
-    // Nuevo: Para que el GET del controlador funcione
+    
     public List<Stock> getAllStock() {
         return repository.findAll();
     }

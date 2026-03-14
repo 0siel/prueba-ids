@@ -12,11 +12,10 @@ import java.util.List;
 @RequestMapping("/api/stock")
 public class StockController {
 
-    // 1. Declaramos el servicio como 'final' para asegurar que se inicialice
+
     private final StockService service;
 
-    // 2. Creamos el constructor. Spring detecta automáticamente que debe
-    // inyectar el StockService aquí sin necesidad de poner @Autowired.
+
     public StockController(StockService service) {
         this.service = service;
     }
@@ -33,7 +32,7 @@ public class StockController {
         return ResponseEntity.ok(service.processPurchase(productId, quantity));
     }
 
-    // Endpoint para ventas (Descontar stock)
+
     @PostMapping("/{productId}/sale")
     public ResponseEntity<Stock> sale(@PathVariable String productId, @RequestParam Integer quantity) {
         try {
@@ -50,7 +49,6 @@ public class StockController {
             Stock createdStock = service.createProduct(stock);
             return new ResponseEntity<>(createdStock, HttpStatus.CREATED);
         } catch (RuntimeException e) {
-            // Imprime el error real en la consola para saber si es por duplicado o por otro motivo
             System.err.println("Error al crear producto: " + e.getMessage());
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
